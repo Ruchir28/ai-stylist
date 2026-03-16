@@ -1,0 +1,142 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Sora:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: #24170f;
+    background:
+      radial-gradient(circle at top left, rgba(255, 255, 255, 0.92), transparent 28%),
+      radial-gradient(circle at 88% 16%, rgba(212, 170, 136, 0.22), transparent 20%),
+      radial-gradient(circle at bottom right, rgba(150, 167, 137, 0.18), transparent 24%),
+      linear-gradient(180deg, #fbf6f0 0%, #f4eadf 42%, #efe2d4 100%);
+    font-family: "Sora", "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  button,
+  input,
+  textarea {
+    font: inherit;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  ::selection {
+    background: rgba(184, 100, 54, 0.18);
+  }
+}
+
+/* Hero floating glow orbs — needs pseudo-elements */
+.hero-glow::before,
+.hero-glow::after {
+  content: "";
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+  filter: blur(8px);
+  animation: glow-drift 8s ease-in-out infinite;
+}
+
+.hero-glow::before {
+  right: -3rem;
+  top: -2.5rem;
+  width: 16rem;
+  height: 16rem;
+  background: radial-gradient(circle, rgba(184, 100, 54, 0.16), transparent 66%);
+}
+
+.hero-glow::after {
+  left: 44%;
+  bottom: -6rem;
+  width: 18rem;
+  height: 18rem;
+  background: radial-gradient(circle, rgba(143, 157, 134, 0.2), transparent 68%);
+  animation-delay: 1.2s;
+}
+
+@keyframes glow-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, 10px, 0) scale(1.04);
+  }
+}
+
+/* Stepper connector lines */
+.stepper-connector:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 1.85rem;
+  bottom: -0.5rem;
+  width: 2px;
+  height: 0.5rem;
+  background: rgba(28, 25, 23, 0.1);
+}
+
+.stepper-connector.stepper-done:not(:last-child)::after {
+  background: #b86436;
+  opacity: 0.4;
+}
+
+/* Swap carousel custom scrollbar */
+.swap-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(184, 100, 54, 0.2) transparent;
+}
+
+.swap-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.swap-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.swap-scroll::-webkit-scrollbar-thumb {
+  background: rgba(184, 100, 54, 0.2);
+  border-radius: 3px;
+}
+
+.swap-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(184, 100, 54, 0.35);
+}
+
+/* Product description line clamp */
+.line-clamp-4 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+}
+
+/* Product image overlay gradient */
+.product-img-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(36, 23, 15, 0.06) 100%);
+  pointer-events: none;
+}
